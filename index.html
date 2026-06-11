@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🧊 Fridge Hero - AI Recipe Generator</title>
+  <meta name="description" content="Enter 3 ingredients from your fridge and let Fridge Hero create a fancy, custom recipe using AI in seconds.">
+  
+  <!-- Preconnect to Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <!-- CSS Stylesheet link -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- JS Script link (deferred execution) -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Main Card -->
+    <main class="card" id="mainCard">
+      
+      <!-- Header -->
+      <header class="header">
+        <span class="logo-icon" aria-hidden="true">🧊</span>
+        <h1 class="title" id="appTitle">Fridge Hero</h1>
+        <p class="subtitle">Turn leftover ingredients into a magical feast!</p>
+      </header>
+
+      <!-- Error Message Box -->
+      <div id="errorBox" class="error-box" role="alert" aria-live="polite"></div>
+
+      <!-- Ingredient Entry Form -->
+      <form id="fridgeForm" novalidate>
+        
+        <!-- Ingredient 1 -->
+        <div class="form-group">
+          <div class="label-container">
+            <label for="ingredient1">Ingredient 1</label>
+          </div>
+          <div class="input-wrapper">
+            <input 
+              type="text" 
+              id="ingredient1" 
+              placeholder="e.g., Eggs" 
+              required 
+              autocomplete="off"
+            >
+            <span class="emoji-badge" id="emojiBadge1" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <!-- Ingredient 2 -->
+        <div class="form-group">
+          <div class="label-container">
+            <label for="ingredient2">Ingredient 2</label>
+          </div>
+          <div class="input-wrapper">
+            <input 
+              type="text" 
+              id="ingredient2" 
+              placeholder="e.g., Bread" 
+              required 
+              autocomplete="off"
+            >
+            <span class="emoji-badge" id="emojiBadge2" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <!-- Ingredient 3 -->
+        <div class="form-group">
+          <div class="label-container">
+            <label for="ingredient3">Ingredient 3</label>
+          </div>
+          <div class="input-wrapper">
+            <input 
+              type="text" 
+              id="ingredient3" 
+              placeholder="e.g., Peanut Butter" 
+              required 
+              autocomplete="off"
+            >
+            <span class="emoji-badge" id="emojiBadge3" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <!-- Action Button -->
+        <button type="submit" class="btn-cook" id="btnCook">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+          <span id="btnCookText">Cook Magic</span>
+        </button>
+
+      </form>
+
+      <!-- Bubbling Pot Loader -->
+      <div class="loader-container" id="loaderContainer">
+        <div class="pot-wrapper">
+          <div class="bubble bubble-1"></div>
+          <div class="bubble bubble-2"></div>
+          <div class="bubble bubble-3"></div>
+          <div class="pot"></div>
+          <div class="pot-handle"></div>
+        </div>
+        <p class="loader-text">Whipping up something special...</p>
+      </div>
+
+    </main>
+
+    <!-- Recipe Output Card (hidden by default) -->
+    <section class="recipe-card" id="recipeCard" aria-labelledby="dishName">
+      
+      <h2 class="recipe-dish-name" id="dishName"></h2>
+      
+      <ol class="recipe-steps">
+        <li class="recipe-step">
+          <span class="step-num">1</span>
+          <span class="step-text" id="step1Text"></span>
+        </li>
+        <li class="recipe-step">
+          <span class="step-num">2</span>
+          <span class="step-text" id="step2Text"></span>
+        </li>
+        <li class="recipe-step">
+          <span class="step-num">3</span>
+          <span class="step-text" id="step3Text"></span>
+        </li>
+      </ol>
+
+      <!-- Serving Tip Callout -->
+      <div class="serving-tip-box">
+        <div class="serving-tip-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+          Serving Tip
+        </div>
+        <p class="serving-tip-text" id="servingTipText"></p>
+      </div>
+
+      <!-- Reset / Start Over Button -->
+      <button class="btn-reset" id="btnReset">Cook Another Dish</button>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Powered by Google Gemini 2.5 Flash</p>
+    </footer>
+
+  </div>
+
+</body>
+</html>
